@@ -31,6 +31,21 @@
 
   <title>РљУ©СЂРєУ©Рј РѕРєСѓСѓ</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    // Кеп таануу тез иштеши үчүн (көп агым): coi-sw.js аталыштарды кошот. Биринчи кирүүдө бир жолу кайра жүктөлөт.
+    if (!window.crossOriginIsolated && window.isSecureContext && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('coi-sw.js').then(function () {
+        var reload = function () {
+          if (!sessionStorage.getItem('coiReload')) {
+            sessionStorage.setItem('coiReload', '1');
+            location.reload();
+          }
+        };
+        if (navigator.serviceWorker.controller) reload();
+        else navigator.serviceWorker.addEventListener('controllerchange', reload);
+      }).catch(function (e) { console.warn('coi-sw', e); });
+    }
+  </script>
 </head>
 <body>
   <!--
